@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <meta name="description" content="A modern Library Management System">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      background: linear-gradient(135deg, #fff, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .roles-container {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .role-card {
+      width: 300px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .role-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 40px rgba(109, 40, 217, 0.2);
+    }
+
+    .role-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(109, 40, 217, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    .role-card.user:hover .role-icon {
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--secondary);
+    }
+
+    .role-card.user:hover {
+      border-color: var(--secondary);
+      box-shadow: 0 10px 40px rgba(14, 165, 233, 0.2);
+    }
+
+    .role-card h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .role-card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="slide-up">
+    <div class="logo">
+      📚 Nexus Library
+    </div>
+  </nav>
+
+  <main class="hero fade-in">
+    <h1>Welcome to Nexus</h1>
+    <p>A modern, seamless library management system. Choose your portal to begin your journey.</p>
+
+    <div class="roles-container">
+      <a href="login.html?role=admin" class="glass-panel role-card slide-up" style="animation-delay: 0.1s">
+        <div class="role-icon">🛡️</div>
+        <h2>Admin Portal</h2>
+        <p>Manage books, track loans, and oversee library operations.</p>
+        <span class="btn btn-primary">Login as Admin</span>
+      </a>
+
+      <a href="login.html?role=user" class="glass-panel role-card user slide-up" style="animation-delay: 0.2s">
+        <div class="role-icon" style="color: var(--secondary)">👥</div>
+        <h2>User Portal</h2>
+        <p>Browse books, manage your loans, and discover new reads.</p>
+        <span class="btn btn-primary" style="background: linear-gradient(135deg, var(--secondary), #0284c7)">Login as User</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    // Initialize default admin on first load if not present
+    document.addEventListener('DOMContentLoaded', () => {
+      if(!localStorage.getItem('lms_users')) {
+         localStorage.setItem('lms_users', JSON.stringify([
+           { username: 'admin', password: 'admin123', role: 'admin' }
+         ]));
+      }
+      if(!localStorage.getItem('lms_books')) {
+         localStorage.setItem('lms_books', JSON.stringify([]));
+      }
+      if(!localStorage.getItem('lms_transactions')) {
+         localStorage.setItem('lms_transactions', JSON.stringify([]));
+      }
+    });
+  </script>
+</body>
+</html>

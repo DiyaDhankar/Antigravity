@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Nexus Library</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🛡️ Admin Portal</div>
+    <div class="nav-links">
+      <span id="welcomeText">Welcome, Admin</span>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-nav">
+        <div class="nav-item active" data-tab="overview" onclick="switchTab('overview')">📊 Overview</div>
+        <div class="nav-item" data-tab="books" onclick="switchTab('books')">📚 Manage Books</div>
+        <div class="nav-item" data-tab="loans" onclick="switchTab('loans')">🔄 Track Loans</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-content active">
+        <h2>Dashboard Summary</h2>
+        <div class="stats-grid">
+          <div class="glass-panel stat-card">
+            <div class="stat-value" id="statTotalBooks">0</div>
+            <div class="stat-label">Total Books</div>
+          </div>
+          <div class="glass-panel stat-card">
+            <div class="stat-value" id="statAvailableBooks">0</div>
+            <div class="stat-label">Available Books</div>
+          </div>
+          <div class="glass-panel stat-card">
+            <div class="stat-value" id="statIssuedBooks">0</div>
+            <div class="stat-label">Issued Books</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manage Books Tab -->
+      <section id="tab-books" class="tab-content">
+        <div class="section-header">
+          <h2>Book Inventory</h2>
+          <div style="display: flex; gap: 1rem;">
+            <div class="search-bar">
+              <span>🔍</span>
+              <input type="text" id="bookSearch" placeholder="Search title or author..." oninput="renderBooks()">
+            </div>
+            <button class="btn btn-primary" onclick="UI.showModal('addBookModal')">+ Add Book</button>
+          </div>
+        </div>
+        
+        <div class="glass-panel" style="padding: 1rem; overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Track Loans Tab -->
+      <section id="tab-loans" class="tab-content">
+        <div class="section-header">
+          <h2>Active & Past Loans</h2>
+        </div>
+        <div class="glass-panel" style="padding: 1rem; overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Book Title</th>
+                <th>Borrowed Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="loansTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modalOverlay">
+    
+    <!-- Add Book Modal -->
+    <div class="glass-panel modal-content" id="addBookModal" style="display: none; padding: 2rem;">
+      <h3>Add New Book</h3>
+      <form id="addBookForm">
+        <div class="form-group">
+          <label>Book Title</label>
+          <input type="text" id="newBookTitle" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="newBookAuthor" class="form-control" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Save Book</button>
+          <button type="button" class="btn btn-secondary" onclick="UI.hideModal()" style="flex: 1;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div class="glass-panel modal-content" id="editBookModal" style="display: none; padding: 2rem;">
+      <h3>Edit Book</h3>
+      <form id="editBookForm">
+        <input type="hidden" id="editBookId">
+        <div class="form-group">
+          <label>Book Title</label>
+          <input type="text" id="editBookTitle" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="editBookAuthor" class="form-control" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Update Book</button>
+          <button type="button" class="btn btn-secondary" onclick="UI.hideModal()" style="flex: 1;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

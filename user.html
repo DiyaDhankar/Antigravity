@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Portal - Nexus Library</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">👥 User Portal</div>
+    <div class="nav-links">
+      <span id="welcomeText" style="color: var(--text-muted)">Welcome</span>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <div class="header-container">
+      <div>
+        <h1 style="margin-bottom: 0.5rem;">Library Catalog</h1>
+        <p style="color: var(--text-muted);">Discover and borrow from our collection limit: 3 active loans.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog')">📚 Catalog</button>
+      <button class="tab-btn" data-tab="myloans" onclick="switchTab('myloans')">📖 My Loans</button>
+    </div>
+
+    <!-- Catalog Tab -->
+    <section id="tab-catalog" class="tab-content active">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="catalogSearch" placeholder="Search title or author..." oninput="renderCatalog()">
+      </div>
+      <div class="books-grid" id="catalogGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- My Loans Tab -->
+    <section id="tab-myloans" class="tab-content">
+      <div class="books-grid" id="loansGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Borrow Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="glass-panel modal-content" id="borrowModal" style="display: none; padding: 2rem;">
+      <h3>Borrow Book</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Select a return date for <strong id="borrowBookTitle"></strong>.</p>
+      <form id="borrowForm">
+        <input type="hidden" id="borrowBookId">
+        <div class="form-group">
+          <label>Due Date</label>
+          <input type="date" id="borrowDueDate" class="form-control" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Confirm Borrow</button>
+          <button type="button" class="btn btn-secondary" onclick="UI.hideModal()" style="flex: 1;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>
